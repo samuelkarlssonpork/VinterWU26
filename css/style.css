@@ -3,11 +3,22 @@
     src: url(../misc/BBHBogle-Regular.ttf);
 }
 
-body{
+#bodyindex{
     overflow-x: hidden;
     background-image: url(../img/Klätter.webp);
     background-size: auto;
     background-repeat: no-repeat;
+}
+
+#säkerhetbody{
+    background-image: url(../img/IMG_3926-1920x986.jpg);
+    background-size: auto;
+    background-repeat: no-repeat;
+    overflow-x: hidden;
+}
+
+body{
+    background-color: rgb(39, 39, 39);
 }
 
 #wrapper_index{
@@ -16,13 +27,13 @@ body{
     width: 100vw;
     padding: 3px;
     gap: 5px;
-    grid-template-columns:85% 15% ;
+    grid-template-columns:20% 55% 15% 10% ;
     grid-template-rows: 13% 7% 55% 25%;
     grid-template-areas: 
-    'hed div'
-    'nav div'
-    'man div'
-    'fot div'
+    '. hed . div'
+    '. navi . div'
+    'man man man div'
+    'fot fot fot div'
 }
 
 #wrapper_säkerhet{
@@ -36,8 +47,22 @@ body{
     grid-template-areas: 
     'hed hed div'
     'nav nav div'
-    'art div2 div'
+    'art . div'
     'fot fot div'
+}
+
+#wrapper_omoss{
+    display: grid;
+    height: 100vh;
+    width: 75vw;
+    padding: 3px;
+    gap: 5px;
+    grid-template-columns: 100%;
+    grid-template-rows: 15% 60% 25%;
+    grid-template-areas: 
+    'hed'
+    'man'
+    'fot'
 }
 
 header{
@@ -45,43 +70,64 @@ header{
     display: flex;
     justify-content: center;
     align-items: center;
+    text-shadow: 2px 2px black;
 }
 
-#indexh1{
+
+#headerbild{
+    margin-left: -20%;
+    margin-top: 3%;
+    height: 80%;
+    width: 30%;
+}
+
+#säkerhetbild{
+    margin-left:5%;
+    margin-top: 3%;
+    height: 80%;
+    width: 20%;
+}
+
+#headomoss{
+    grid-area: hed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-shadow: 2px 2px black;
+    background-color: rgb(48, 102, 73) ;
+    border: 5px solid ;
+    border-radius: 5px;
+}
+
+h1{
     font-family: coolfont;
     word-spacing: 10px;
     letter-spacing: 2.5px;
     padding-inline: 20px;
     border: none;
     background: none;
-}
-
-#headerbild{
-    margin-left: -20%;
-    margin-top: 3%;
-    height: 80%;
-    width: 20%;
-}
-
-#säkerhetbild{
-    margin-left: -20%;
-    margin-top: 3%;
-    height: 80%;
-    width: 20%;
-}
-
-h1{
+    transform: skew(-10deg);
     font-size: 250%;
     color: rgb(255, 255, 255);
-    background-color: rgb(48, 102, 73);
-    border: 6px solid rgb(190, 230, 209);
     border-radius: 15px;
     margin-left: 5%;
 }
 
-nav{
+h2{
+    font-size: 200%;
+    color: rgb(255, 255, 255);
+    margin-left: 7%;
+}
+
+.pnoncard{
+    color: whitesmoke;
+}
+
+#navindex{
+    transform: skew(-5deg);
+    opacity: 95%;
     background-color: rgb(48, 102, 73);
-    grid-area: nav;
+    grid-area: navi;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -89,6 +135,17 @@ nav{
     border-radius: 7px;
 }
 
+nav{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: skew(-5deg);
+    background-color: rgb(48, 102, 73);
+    border: 5px solid rgb(190, 230, 209);
+    border-radius: 7px;
+    grid-area: nav;
+
+}
 
 #link{
     margin-left: 10%;
@@ -101,13 +158,7 @@ nav{
 }
 
 .inside{
-    background-color: rgb(190, 230, 209);
     grid-area: div;
-}
-
-.inside2{
-    grid-area: div2;
-    background-color: rgb( 190, 230, 209);
 }
 
 footer{
@@ -132,21 +183,32 @@ main{
 .container{
     display:flex;
     justify-content: center;
+    background-color: rgb(48, 102, 73);
+    border: 5px solid rgb(190, 230, 209);
+    border-radius: 7px;
+    transform: skew(-1.5deg);
+    padding: 15px;
 }
 
 .card{
+    transition: all 1s ease;
     background-color: rgb(255, 255, 255);
     margin: 10px;
     height: 80%;
     width: 35%;
-    margin-top: 10%;
-    border: 3px solid rgb(0, 0, 0);
-    border-radius: 10px;
+    border: 3px solid black;
+    border-radius: 5px;
+    margin-top: 4%;
+}
+
+.card:hover h2{ 
+    color: whitesmoke;
+    transition: all 1s ease;
 }
 
 .card:hover{
     background-color: rgb(33, 33, 33);
-    color: white;
+    color: whitesmoke;
     scale: 1.03;
     cursor: pointer;
     transition: all 1s ease;
@@ -164,6 +226,7 @@ main{
 }
 
 .h2card{
+    color: black;
     display: flex;
     justify-content: center;
     margin-top: 1%;
@@ -178,3 +241,8 @@ p{
     padding: 3px;
 }
 
+li:hover{
+    background-color: rgb(31, 31, 31);
+    border: whitesmoke solid 2px;
+    border-radius: 5px;
+}
